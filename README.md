@@ -23,7 +23,7 @@ Funciona como PWA: instala na tela inicial (Android/iPhone) e roda offline após
 
 ## Como EDITAR o conteúdo
 
-Todo o conteúdo vive em **dois arquivos**. Você não mexe no código.
+Todo o conteúdo vive em **dois arquivos**. 
 
 - **`dados.js`** → a árvore da aba Explorar. Cada nó: `{ id, titulo, sigla, icone, desc, fonte, filhos:[] }`.
 - **`fluxo.js`** → as etapas e os caminhos da aba Fluxo. Etapas em `FNS_FLUXO.etapas[]`, caminhos em `FNS_FLUXO.caminhos[]`.
