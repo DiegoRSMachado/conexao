@@ -26,7 +26,7 @@
 const FNS_META = {
   titulo: "Ecossistema do Financiamento — FNS",
   subtitulo: "Fundo Nacional de Saúde · da origem do recurso à ponta",
-  versao: "1.0",
+  versao: "2.0",
   atualizado: "2026-07-08"
 };
 
@@ -38,6 +38,40 @@ const FNS_ARVORE = {
   desc: "O Fundo Nacional de Saúde é a Unidade Orçamentária 36901 do Ministério da Saúde. Concentra cerca de R$ 250 bilhões (de um total de ~R$ 270 bi do MS) e é responsável por orientar, supervisionar, apoiar e desenvolver o financiamento público da saúde — muito além de apenas empenhar e pagar.",
   fonte: "PPTX CNS · Reunião",
   filhos: [
+
+    /* ============ 0. ESTRUTURA DO FNS (COORDENAÇÕES) ============ */
+    {
+      id: "estrutura",
+      titulo: "Estrutura do FNS (Coordenações)",
+      sigla: "DEFNS",
+      icone: "🏢",
+      desc: "A Diretoria-Executiva do Fundo Nacional de Saúde (DEFNS) se organiza em coordenações-gerais, cada uma com um papel na cadeia do financiamento. Entender quem faz o quê ajuda a saber a quem recorrer em cada fase.",
+      fonte: "Portal FNS",
+      filhos: [
+        { id: "cgin", titulo: "Coord.-Geral de Governança e Informações", sigla: "CGIN", icone: "🧭",
+          desc: "Responsável por governança, dados, informações gerenciais e integração de sistemas do FNS. É a coordenação por trás do ecossistema InvestSUS e da consolidação da informação (contexto do Conexão FNS).",
+          fonte: "Portal FNS · PPTX CNS", filhos: [] },
+        { id: "cgac", titulo: "Coord.-Geral de Acompanhamento e Análise de Contas", sigla: "CGAC", icone: "🔎",
+          desc: "Cuida do acompanhamento e da análise de contas. Abriga a COAINF (Coordenação de Análise de Investimentos e Infraestrutura), que administra o SIGEM/RENEM e analisa tecnicamente as propostas de equipamentos e obras.",
+          fonte: "Portal FNS", filhos: [
+            { id: "coainf", titulo: "Coord. de Análise de Investimentos e Infraestrutura", sigla: "COAINF", icone: "📐",
+              desc: "Analisa a viabilidade técnico-econômica de propostas de investimento (equipamentos e infraestrutura) e administra o banco de dados do SIGEM/RENEM. Emite pareceres e diligências.",
+              fonte: "Portal FNS", filhos: [] }
+          ] },
+        { id: "cgafi", titulo: "Coord.-Geral de Execução Orçamentária e Financeira", sigla: "CGAFI/CGEOFC", icone: "🏧",
+          desc: "Responsável pela execução orçamentária, financeira e contábil — empenho, ordem bancária e pagamento no SIAFI/CISPAG.",
+          fonte: "Portal FNS", filhos: [] },
+        { id: "cgnoex", titulo: "Coord.-Geral de Normas e Orientação da Execução", sigla: "CGNOEX", icone: "📚",
+          desc: "Define normas e orienta a execução das transferências (convênios, contratos de repasse, fundo a fundo).",
+          fonte: "Portal FNS", filhos: [] },
+        { id: "cogad", titulo: "Coord.-Geral de Gestão Administrativa", sigla: "COGAD", icone: "🗄️",
+          desc: "Gestão administrativa interna do Fundo (apoio, logística, pessoal).",
+          fonte: "Portal FNS", filhos: [] },
+        { id: "cgdev", titulo: "Coord.-Geral de Desenvolvimento e Sustentação de Sistemas", sigla: "CGDEV", icone: "🖥️",
+          desc: "Desenvolve e sustenta os sistemas de informação do FNS (a camada tecnológica que roda InvestSUS e integrações).",
+          fonte: "Portal FNS", filhos: [] }
+      ]
+    },
 
     /* ============ 1. ORIGEM DO RECURSO ============ */
     {
@@ -208,11 +242,39 @@ const FNS_ARVORE = {
       fonte: "Cartilha 2026 · Reunião",
       filhos: [
         { id: "aps", titulo: "Atenção Primária à Saúde", sigla: "APS", icone: "🩺",
-          desc: "Foco de ~70% dos municípios pequenos (< 20 mil hab.). Assistência básica na Subfunção 301.", fonte: "Reunião · Cartilha 2026", filhos: [] },
+          desc: "Foco de ~70% dos municípios pequenos (< 20 mil hab.). Assistência básica na Subfunção 301. Reúne os principais programas de porta de entrada do SUS.",
+          fonte: "Reunião · Cartilha 2026", filhos: [
+            { id: "saudefamilia", titulo: "Saúde da Família", sigla: "eSF", icone: "👨‍👩‍👧",
+              desc: "Estratégia central da APS: equipes de saúde da família vinculadas a território e população.", fonte: "Cartilha 2026", filhos: [] },
+            { id: "requalifica", titulo: "Requalificação de UBS", sigla: "", icone: "🏗️",
+              desc: "Financia construção, ampliação e reforma de Unidades Básicas de Saúde (investimento/obra, monitorada no SISMOB).", fonte: "Cartilha 2026", filhos: [] },
+            { id: "equipubs", titulo: "Equipamentos para UBS", sigla: "", icone: "🩹",
+              desc: "Custeia a compra de equipamentos e materiais permanentes para UBS (itens da RENEM, via SIGEM).", fonte: "Cartilha 2026", filhos: [] },
+            { id: "brasilsorridente", titulo: "Saúde Bucal — Brasil Sorridente", sigla: "CEO", icone: "🦷",
+              desc: "Financia saúde bucal, incluindo Centros de Especialidades Odontológicas (CEO).", fonte: "Cartilha 2026", filhos: [] },
+            { id: "academia", titulo: "Programa Academia da Saúde", sigla: "", icone: "🏃",
+              desc: "Polos de promoção da saúde e atividade física na comunidade.", fonte: "Cartilha 2026", filhos: [] },
+            { id: "ubsf", titulo: "UBS Fluvial", sigla: "UBSF", icone: "🛶",
+              desc: "Unidade Básica de Saúde fluvial para populações ribeirinhas da Amazônia.", fonte: "Cartilha 2026", filhos: [] }
+          ] },
         { id: "pap", titulo: "Incremento Temporário ao Custeio da APS", sigla: "PAP", icone: "➕",
           desc: "Complementação temporária ao financiamento da Política Nacional de Atenção Básica. Incrementa o Piso de Atenção Primária (PAP) aferido para o município — Modalidade de Aplicação 41 (Fundo Municipal) e 31 (Fundo do DF). Exceção: custeio com vedação constitucional.", fonte: "Cartilha 2026", filhos: [] },
         { id: "mac", titulo: "Incremento Temporário do Teto da Média e Alta Complexidade", sigla: "MAC", icone: "🏨",
-          desc: "Custeia os mesmos itens do Teto MAC (cirurgias de redução de fila, transplantes). Centralizado em hospitais regionais, capitais e DF. NÃO pode pagar: inativos, ativos não vinculados ao serviço, gratificação de comissionados, ou consultoria de servidores do próprio ente.", fonte: "Cartilha 2026 · Reunião", filhos: [] },
+          desc: "Custeia os mesmos itens do Teto MAC (cirurgias de redução de fila, transplantes). Centralizado em hospitais regionais, capitais e DF. NÃO pode pagar: inativos, ativos não vinculados ao serviço, gratificação de comissionados, ou consultoria de servidores do próprio ente.",
+          fonte: "Cartilha 2026 · Reunião", filhos: [
+            { id: "transplantes", titulo: "Sistema Nacional de Transplantes", sigla: "SNT", icone: "🫀",
+              desc: "Financia a rede de captação, doação e transplante de órgãos e tecidos.", fonte: "Cartilha 2026", filhos: [] },
+            { id: "oncologia", titulo: "Prevenção e Controle do Câncer", sigla: "", icone: "🎗️",
+              desc: "Rede de atenção oncológica, incluindo redução de fila e habilitação de serviços.", fonte: "Cartilha 2026", filhos: [] },
+            { id: "urgencia", titulo: "Rede de Urgência e Emergência", sigla: "RUE", icone: "🚑",
+              desc: "Inclui SAMU 192, UPAs e portas hospitalares de urgência.", fonte: "Cartilha 2026", filhos: [] },
+            { id: "raps", titulo: "Rede de Atenção Psicossocial", sigla: "RAPS", icone: "🧠",
+              desc: "CAPS e serviços de saúde mental de base comunitária.", fonte: "Cartilha 2026", filhos: [] },
+            { id: "especialista", titulo: "Agora Tem Especialista", sigla: "", icone: "👩‍⚕️",
+              desc: "Programa recente de ampliação da atenção especializada e redução de filas.", fonte: "Cartilha 2026", filhos: [] },
+            { id: "melhorcasa", titulo: "Atenção Domiciliar — Melhor em Casa", sigla: "SAD", icone: "🏠",
+              desc: "Serviço de atenção domiciliar para desospitalização.", fonte: "Cartilha 2026", filhos: [] }
+          ] },
         { id: "faec", titulo: "Fundo de Ações Estratégicas e Compensação", sigla: "FAEC", icone: "💠",
           desc: "Bloco que financia procedimentos estratégicos e de compensação específicos dentro da atenção especializada. (Sigla citada institucionalmente na cartilha do MS.)", fonte: "Cartilha 2026", filhos: [] },
         { id: "svsa", titulo: "Vigilância em Saúde e Ambiente", sigla: "SVSA", icone: "🦟",
@@ -234,7 +296,12 @@ const FNS_ARVORE = {
         { id: "siafi", titulo: "Sistema Integrado de Administração Financeira", sigla: "SIAFI", icone: "⬛",
           desc: "O 'kernel' da administração federal (tela preta). Nenhum empenho (NE) ou ordem bancária (OB) tem validade legal se não estiver registrado nele.", fonte: "Reunião · PPTX CNS", filhos: [] },
         { id: "investsus", titulo: "InvestSUS", sigla: "", icone: "🧩",
-          desc: "Núcleo integrador e camada de apresentação gerencial que unifica o acompanhamento das propostas. Acesso logado para prefeitos/técnicos e versão 'InvestSUS Cidadão' para os Conselhos fazerem avaliação social.", fonte: "PPTX CNS · Reunião", filhos: [] },
+          desc: "O núcleo integrador do ecossistema. Camada de apresentação que costura os demais sistemas num só lugar para o gestor acompanhar propostas e repasses. Acesso logado para prefeitos/técnicos e versão 'InvestSUS Cidadão' para os Conselhos avaliarem. É onde o gestor 'entra por cima' e enxerga o que está espalhado em SIGEM, SOMASUS, Transferegov, SISMOB e SIAFI. Mantido no eixo da CGIN/CGDEV.",
+          fonte: "PPTX CNS · Reunião · Portal FNS", filhos: [
+            { id: "interligacao", titulo: "Como os sistemas se interligam", sigla: "", icone: "🔗",
+              desc: "Fluxo de dados: o gestor planeja infraestrutura no SOMASUS e especifica equipamento pela RENEM/SIGEM (alimentado pelo PROCOT). Cadastra a proposta (SISPROFNS/InvestSUS). O empenho nasce no Corc e só vale quando registrado no SIAFI (kernel). O convênio/ateste passa pelo Transferegov; a obra é monitorada no SISMOB, que envia carga ao ObrasGov via API. As contas do ente são declaradas no SIOPS; a gestão, no DigiSUS (RAG/RDQA). O InvestSUS unifica a visão de tudo isso.",
+              fonte: "PPTX CNS · Reunião", filhos: [] }
+          ] },
         { id: "transferegov", titulo: "Transferegov", sigla: "", icone: "🔗",
           desc: "Sistema de gestão de parcerias e transparência. Centraliza dados bancários, transferências especiais e o ateste de licitação de convênios/contratos de repasse.", fonte: "PPTX CNS · Reunião", filhos: [] },
         { id: "sismob", titulo: "Sistema de Monitoramento de Obras", sigla: "SISMOB", icone: "🏗️",
@@ -245,8 +312,19 @@ const FNS_ARVORE = {
           desc: "Sistema interno gerencial do FNS para criação de propostas e execução da fase inicial de empenho, antes de os dados seguirem ao SIAFI.", fonte: "Reunião", filhos: [] },
         { id: "cispag", titulo: "CISPAG", sigla: "", icone: "🌙",
           desc: "Sistema interno que formata solicitações de pagamento em lote e envia para processamento batch noturno de ordens bancárias no SIAFI.", fonte: "Reunião", filhos: [] },
-        { id: "sigem", titulo: "SIGEM / RENEM", sigla: "SIGEM", icone: "🩻",
-          desc: "Abriga a Relação Nacional de Equipamentos Médicos (RENEM) — 'cardápio' com os únicos aparelhos aprovados pela Conitec e financiáveis pelo SUS. Evita compras insustentáveis.", fonte: "Reunião", filhos: [] },
+        { id: "sigem", titulo: "Sistema de Gerenciamento de Equipamentos Financiáveis", sigla: "SIGEM", icone: "🩻",
+          desc: "Administra o banco de dados dos equipamentos e materiais permanentes financiáveis pelo SUS. Mostra configurações permitidas/vedadas, especificações e faixas de preço (mín/máx, com base em pesquisa de mercado, inclusive ECRI). É a ferramenta que o proponente consulta para especificar equipamento corretamente. Gerido pela COAINF/CGAC.",
+          fonte: "Portal FNS · Reunião", filhos: [
+            { id: "renem", titulo: "Relação Nacional de Equipamentos e Materiais", sigla: "RENEM", icone: "📋",
+              desc: "A LISTA de equipamentos e materiais permanentes que o SUS financia (Portaria GM/MS 3134/2013, consolidada na PRC 6/2017). Só se pede na proposta o que está na RENEM. Evita compras insustentáveis. Pesquisável por nome, por ambiente e por programa estratégico.",
+              fonte: "Portal FNS", filhos: [] },
+            { id: "procot", titulo: "Programa de Cooperação Técnica", sigla: "PROCOT", icone: "🤝",
+              desc: "Como o SIGEM/RENEM se mantém atualizado: empresas fabricantes/importadoras/distribuidoras cadastram, anualmente, dados técnico-econômicos dos itens que vendem. Esses dados alimentam as faixas de preço e especificações da RENEM. Gerido pela COAINF.",
+              fonte: "Portal FNS", filhos: [] }
+          ] },
+        { id: "somasus", titulo: "Sistema de Apoio à Elaboração de Projetos de Investimentos", sigla: "SOMASUS", icone: "🏗️",
+          desc: "Ferramenta de consulta que orienta o gestor a elaborar projetos de INFRAESTRUTURA física em saúde: quais ambientes, layouts, dimensões, equipamentos e características cada tipo de serviço exige, conforme a RDC 50/2002 da Anvisa. Trabalha junto com SIGEM/RENEM: o SOMASUS diz o ambiente, o SIGEM/RENEM diz o equipamento financiável daquele ambiente.",
+          fonte: "Portal FNS", filhos: [] },
         { id: "sisprofns", titulo: "SISPROFNS", sigla: "", icone: "📥",
           desc: "Gerenciador de objetos e análise técnica das propostas no FNS.", fonte: "PPTX CNS", filhos: [] },
         { id: "obrasgov", titulo: "ObrasGov", sigla: "", icone: "🚜",
