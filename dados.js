@@ -25,9 +25,9 @@
 
 const FNS_META = {
   titulo: "Ecossistema do Financiamento — FNS",
-  subtitulo: "Fundo Nacional de Saúde · da origem do recurso à ponta",
-  versao: "2.0",
-  atualizado: "2026-07-08"
+  subtitulo: "Ecossistema do Financiamento da Saúde",
+  versao: "3.0",
+  atualizado: "2026-07-16"
 };
 
 const FNS_ARVORE = {
@@ -48,27 +48,30 @@ const FNS_ARVORE = {
       desc: "A Diretoria-Executiva do Fundo Nacional de Saúde (DEFNS) se organiza em coordenações-gerais, cada uma com um papel na cadeia do financiamento. Entender quem faz o quê ajuda a saber a quem recorrer em cada fase.",
       fonte: "Portal FNS",
       filhos: [
-        { id: "cgin", titulo: "Coord.-Geral de Governança e Informações", sigla: "CGIN", icone: "🧭",
+        { id: "cgin", titulo: "Coord.-Geral de Governança e Informações Estratégicas em Investimentos", sigla: "CGIN", icone: "🧭",
           desc: "Responsável por governança, dados, informações gerenciais e integração de sistemas do FNS. É a coordenação por trás do ecossistema InvestSUS e da consolidação da informação (contexto do Conexão FNS).",
           fonte: "Portal FNS · PPTX CNS", filhos: [] },
-        { id: "cgac", titulo: "Coord.-Geral de Acompanhamento e Análise de Contas", sigla: "CGAC", icone: "🔎",
+        { id: "cgac", titulo: "Coord.-Geral de Acompanhamento de Investimentos e Análise de Contas", sigla: "CGAC", icone: "🔎",
           desc: "Cuida do acompanhamento e da análise de contas. Abriga a COAINF (Coordenação de Análise de Investimentos e Infraestrutura), que administra o SIGEM/RENEM e analisa tecnicamente as propostas de equipamentos e obras.",
           fonte: "Portal FNS", filhos: [
             { id: "coainf", titulo: "Coord. de Análise de Investimentos e Infraestrutura", sigla: "COAINF", icone: "📐",
               desc: "Analisa a viabilidade técnico-econômica de propostas de investimento (equipamentos e infraestrutura) e administra o banco de dados do SIGEM/RENEM. Emite pareceres e diligências.",
               fonte: "Portal FNS", filhos: [] }
           ] },
-        { id: "cgafi", titulo: "Coord.-Geral de Execução Orçamentária e Financeira", sigla: "CGAFI/CGEOFC", icone: "🏧",
-          desc: "Responsável pela execução orçamentária, financeira e contábil — empenho, ordem bancária e pagamento no SIAFI/CISPAG.",
+        { id: "cgafi", titulo: "Coord.-Geral de Análise e Formalização de Investimentos", sigla: "CGAFI", icone: "📐",
+          desc: "Analisa e formaliza as propostas de investimento — a etapa que transforma proposta qualificada em instrumento apto a empenho.",
           fonte: "Portal FNS", filhos: [] },
-        { id: "cgnoex", titulo: "Coord.-Geral de Normas e Orientação da Execução", sigla: "CGNOEX", icone: "📚",
-          desc: "Define normas e orienta a execução das transferências (convênios, contratos de repasse, fundo a fundo).",
+        { id: "cgeofc", titulo: "Coord.-Geral de Execução Orçamentária, Financeira e Contábil", sigla: "CGEOFC", icone: "🏧",
+          desc: "Executa o orçamentário-financeiro-contábil: empenho, ordem bancária e pagamento no SIAFI/CISPAG. É a coordenação que efetivamente movimenta o dinheiro.",
           fonte: "Portal FNS", filhos: [] },
-        { id: "cogad", titulo: "Coord.-Geral de Gestão Administrativa", sigla: "COGAD", icone: "🗄️",
-          desc: "Gestão administrativa interna do Fundo (apoio, logística, pessoal).",
+        { id: "cgnoex", titulo: "Coord.-Geral de Acompanhamento e Análises Normativas", sigla: "CGNOEX", icone: "📚",
+          desc: "Acompanha a execução e cuida das análises normativas das transferências (convênios, contratos de repasse, fundo a fundo).",
           fonte: "Portal FNS", filhos: [] },
-        { id: "cgdev", titulo: "Coord.-Geral de Desenvolvimento e Sustentação de Sistemas", sigla: "CGDEV", icone: "🖥️",
-          desc: "Desenvolve e sustenta os sistemas de informação do FNS (a camada tecnológica que roda InvestSUS e integrações).",
+        { id: "cogad", titulo: "Coord.-Geral de Gestão Técnica e Administrativa", sigla: "COGAD", icone: "🗄️",
+          desc: "Gestão técnica e administrativa interna do Fundo (apoio, logística, pessoal).",
+          fonte: "Portal FNS", filhos: [] },
+        { id: "cgdev", titulo: "Coord.-Geral de Devolução e Tomada de Contas Especial", sigla: "CGDEV", icone: "🔁",
+          desc: "Cuida da devolução de recursos e da instauração de Tomada de Contas Especial (TCE) quando esgotadas as medidas administrativas. É a ponta final da responsabilização.",
           fonte: "Portal FNS", filhos: [] }
       ]
     },
@@ -296,7 +299,7 @@ const FNS_ARVORE = {
         { id: "siafi", titulo: "Sistema Integrado de Administração Financeira", sigla: "SIAFI", icone: "⬛",
           desc: "O 'kernel' da administração federal (tela preta). Nenhum empenho (NE) ou ordem bancária (OB) tem validade legal se não estiver registrado nele.", fonte: "Reunião · PPTX CNS", filhos: [] },
         { id: "investsus", titulo: "InvestSUS", sigla: "", icone: "🧩",
-          desc: "O núcleo integrador do ecossistema. Camada de apresentação que costura os demais sistemas num só lugar para o gestor acompanhar propostas e repasses. Acesso logado para prefeitos/técnicos e versão 'InvestSUS Cidadão' para os Conselhos avaliarem. É onde o gestor 'entra por cima' e enxerga o que está espalhado em SIGEM, SOMASUS, Transferegov, SISMOB e SIAFI. Mantido no eixo da CGIN/CGDEV.",
+          desc: "O núcleo integrador do ecossistema. Camada de apresentação que costura os demais sistemas num só lugar para o gestor acompanhar propostas e repasses. Acesso logado para prefeitos/técnicos e versão 'InvestSUS Cidadão' para os Conselhos avaliarem. É onde o gestor 'entra por cima' e enxerga o que está espalhado em SIGEM, SOMASUS, Transferegov, SISMOB e SIAFI. Mantido no eixo da CGIN (governança e informações).",
           fonte: "PPTX CNS · Reunião · Portal FNS", filhos: [
             { id: "interligacao", titulo: "Como os sistemas se interligam", sigla: "", icone: "🔗",
               desc: "Fluxo de dados: o gestor planeja infraestrutura no SOMASUS e especifica equipamento pela RENEM/SIGEM (alimentado pelo PROCOT). Cadastra a proposta (SISPROFNS/InvestSUS). O empenho nasce no Corc e só vale quando registrado no SIAFI (kernel). O convênio/ateste passa pelo Transferegov; a obra é monitorada no SISMOB, que envia carga ao ObrasGov via API. As contas do ente são declaradas no SIOPS; a gestão, no DigiSUS (RAG/RDQA). O InvestSUS unifica a visão de tudo isso.",
@@ -324,11 +327,7 @@ const FNS_ARVORE = {
           ] },
         { id: "somasus", titulo: "Sistema de Apoio à Elaboração de Projetos de Investimentos", sigla: "SOMASUS", icone: "🏗️",
           desc: "Ferramenta de consulta que orienta o gestor a elaborar projetos de INFRAESTRUTURA física em saúde: quais ambientes, layouts, dimensões, equipamentos e características cada tipo de serviço exige, conforme a RDC 50/2002 da Anvisa. Trabalha junto com SIGEM/RENEM: o SOMASUS diz o ambiente, o SIGEM/RENEM diz o equipamento financiável daquele ambiente.",
-          fonte: "Portal FNS", filhos: [
-            { id: "rdc50", titulo: "Regulamento Técnico de Projetos Físicos de EAS", sigla: "RDC 50/2002", icone: "📏",
-              desc: "O 'código de obras' da saúde, editado pela Anvisa. Define, para todo Estabelecimento Assistencial de Saúde (EAS) público ou privado, quais ambientes são obrigatórios, as áreas e dimensões mínimas e os requisitos de instalações (climatização, gases medicinais, elétrica). Vale para obra nova, ampliação e reforma. PORTÃO DO DINHEIRO: sem Projeto Básico de Arquitetura (PBA) conforme a RDC 50 e a respectiva ART, a Vigilância Sanitária local não licencia a obra — e sem projeto aprovado configura-se impedimento de ordem técnica, travando o repasse. É a norma que o SOMASUS traduz em orientação prática. Segue vigente e sem previsão de substituição, embora alterada pelas RDC 307/2002, 189/2003, 366/2008 e Res. 07/2010. Em reformas, quando inviável o cumprimento integral, admite-se atendimento parcial com declaração do projetista listando as ressalvas.",
-              fonte: "Anvisa · RDC 50/2002", filhos: [] }
-          ] },
+          fonte: "Portal FNS", filhos: [] },
         { id: "sisprofns", titulo: "SISPROFNS", sigla: "", icone: "📥",
           desc: "Gerenciador de objetos e análise técnica das propostas no FNS.", fonte: "PPTX CNS", filhos: [] },
         { id: "obrasgov", titulo: "ObrasGov", sigla: "", icone: "🚜",
