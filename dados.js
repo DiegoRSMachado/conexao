@@ -324,7 +324,11 @@ const FNS_ARVORE = {
           ] },
         { id: "somasus", titulo: "Sistema de Apoio à Elaboração de Projetos de Investimentos", sigla: "SOMASUS", icone: "🏗️",
           desc: "Ferramenta de consulta que orienta o gestor a elaborar projetos de INFRAESTRUTURA física em saúde: quais ambientes, layouts, dimensões, equipamentos e características cada tipo de serviço exige, conforme a RDC 50/2002 da Anvisa. Trabalha junto com SIGEM/RENEM: o SOMASUS diz o ambiente, o SIGEM/RENEM diz o equipamento financiável daquele ambiente.",
-          fonte: "Portal FNS", filhos: [] },
+          fonte: "Portal FNS", filhos: [
+            { id: "rdc50", titulo: "Regulamento Técnico de Projetos Físicos de EAS", sigla: "RDC 50/2002", icone: "📏",
+              desc: "O 'código de obras' da saúde, editado pela Anvisa. Define, para todo Estabelecimento Assistencial de Saúde (EAS) público ou privado, quais ambientes são obrigatórios, as áreas e dimensões mínimas e os requisitos de instalações (climatização, gases medicinais, elétrica). Vale para obra nova, ampliação e reforma. PORTÃO DO DINHEIRO: sem Projeto Básico de Arquitetura (PBA) conforme a RDC 50 e a respectiva ART, a Vigilância Sanitária local não licencia a obra — e sem projeto aprovado configura-se impedimento de ordem técnica, travando o repasse. É a norma que o SOMASUS traduz em orientação prática. Segue vigente e sem previsão de substituição, embora alterada pelas RDC 307/2002, 189/2003, 366/2008 e Res. 07/2010. Em reformas, quando inviável o cumprimento integral, admite-se atendimento parcial com declaração do projetista listando as ressalvas.",
+              fonte: "Anvisa · RDC 50/2002", filhos: [] }
+          ] },
         { id: "sisprofns", titulo: "SISPROFNS", sigla: "", icone: "📥",
           desc: "Gerenciador de objetos e análise técnica das propostas no FNS.", fonte: "PPTX CNS", filhos: [] },
         { id: "obrasgov", titulo: "ObrasGov", sigla: "", icone: "🚜",
